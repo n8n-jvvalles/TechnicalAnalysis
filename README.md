@@ -11,11 +11,24 @@ This repository stores the assignments for BDA400 / Data Science Tools and Techn
 - Assignment: Assignment 2 — Technical Analysis using R, Preliminary Stage
 
 ### Repository structure
-```text
-TechnicalAnalysis/
-└── Assignment2_PreliminaryStage/
-    ├── data/          # portfolio.txt and data files
-    ├── report/        # Word report and supporting documents
-    ├── screenshots/   # setup and output screenshots
-    └── scripts/       # R scripts and/or R Markdown files
 
+    TechnicalAnalysis/
+    └── Assignment2_PreliminaryStage/
+        ├── A02_screenshots/   # all setup, code, console, and plot screenshots
+        ├── data/              # portfolio.txt
+        ├── plots/             # generated stock analysis charts
+        ├── report/            # JeserValles_BDA400_A02.pdf
+        └── scripts/           # technical_analysis.R
+
+### Deliverables
+- Assignment2_PreliminaryStage/report/JeserValles_BDA400_A02.pdf
+- Assignment2_PreliminaryStage/scripts/technical_analysis.R
+- Assignment2_PreliminaryStage/data/portfolio.txt
+- Assignment2_PreliminaryStage/A02_screenshots/
+
+### Tools used
+- GitHub
+- Git
+- R 4.6.2
+- RStudio Desktop
+- R packages: quantmod 0.4.29, TTR 0.24.4, xts, zoo, curl, jsonlite
