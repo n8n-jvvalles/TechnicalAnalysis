@@ -98,3 +98,100 @@ calculate_all_statistics <- function(stock_list, ma_period = 20) {
   rownames(combined) <- NULL
   return(combined)
 }
+# ------------------------------------------------------------
+# Display utilities
+# ------------------------------------------------------------
+
+# Display one stock's data in multiple presentation formats
+display_stock_data <- function(stock_df, symbol = "Stock") {
+  cat("\n====================================================\n")
+  cat("Stock Data Display:", symbol, "\n")
+  cat("====================================================\n")
+  
+  cat("\n1. Structure / Columns:\n")
+  print(names(stock_df))
+  
+  cat("\n2. First 5 rows (Recent market view):\n")
+  print(head(stock_df, 5))
+  
+  cat("\n3. Last 5 rows:\n")
+  print(tail(stock_df, 5))
+  
+  cat("\n4. Summary Statistics (Close price):\n")
+  if ("Close" %in% names(stock_df)) {
+    print(summary(stock_df$Close))
+  } else {
+    print(summary(stock_df))
+  }
+  
+  cat("\n5. Dimensions:\n")
+  cat("Rows:", nrow(stock_df), " Columns:", ncol(stock_df), "\n")
+  
+  invisible(stock_df)
+}
+
+# Display all stocks in a list using display_stock_data()
+display_all_stocks <- function(stock_list) {
+  for (sym in names(stock_list)) {
+    display_stock_data(stock_list[[sym]], symbol = sym)
+  }
+}
+
+# Plot price with 20-day SMA and volume for one stock
+plot_stock_analysis <- function(stock_df, symbol = "Stock", ma_period = 20) {
+  if (!all(c("Date", "Close") %in% names(stock_df))) {
+    stop("stock_df must contain Date and Close columns")
+  }
+  
+  dates <- as.Date(stock_df$Date)
+  close_prices <- stock_df$Close
+  sma_values <- TTR::SMA(close_prices, n = ma_period)
+  
+  # Two-panel layout: price+SMA on top, volume below
+  old_par <- par(no.readonly = TRUE)
+  on.exit(par(old_par))
+  
+  par(mfrow = c(2, 1), mar = c(4, 4, 3, 2))
+  
+  # Price and SMA chart
+  plot(
+    dates, close_prices,
+    type = "l",
+    col = "steelblue",
+    lwd = 1.5,
+    xlab = "Date",
+    ylab = "Price (USD)",
+    main = paste(symbol, "- Close Price and", ma_period, "Day SMA")
+  )
+  lines(dates, sma_values, col = "darkorange", lwd = 2)
+  legend(
+    "topleft",
+    legend = c("Close", paste0(ma_period, "-Day SMA")),
+    col = c("steelblue", "darkorange"),
+    lty = 1, lwd = 2, bty = "n"
+  )
+  grid()
+  
+  # Volume chart if available
+  if ("Volume" %in% names(stock_df)) {
+    barplot(
+      stock_df$Volume,
+      col = "grey70",
+      border = NA,
+      names.arg = rep("", length(dates)),
+      xlab = "Date",
+      ylab = "Volume",
+      main = paste(symbol, "- Trading Volume")
+    )
+  } else {
+    plot.new()
+    title(main = paste(symbol, "- Volume data not available"))
+  }
+}
+
+# Plot all stocks
+plot_all_stocks <- function(stock_list, ma_period = 20) {
+  for (sym in names(stock_list)) {
+    plot_stock_analysis(stock_list[[sym]], symbol = sym, ma_period = ma_period)
+  }
+}
